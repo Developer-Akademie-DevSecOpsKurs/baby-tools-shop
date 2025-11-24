@@ -1,10 +1,6 @@
-from datetime import date
-from itertools import product
-from multiprocessing import context
-from unicodedata import category
 from django.shortcuts import get_object_or_404, render
-from . models import Product
-from . models import Category
+from . models import Product, Category
+
 def product_list(request,category_slug=None):
     products=Product.objects.all().order_by('-date')
     categories=Category.objects.all().order_by('name')
@@ -17,8 +13,9 @@ def product_list(request,category_slug=None):
         'categories':categories
     }
 
-
     return render(request,'products.html',context=context)
+
+
 def product_detail(request,category_slug,product_id):
     product=Product.objects.get(category__slug=category_slug,id=product_id)
     products=Product.objects.all().order_by('-date')
@@ -26,4 +23,5 @@ def product_detail(request,category_slug,product_id):
         'product':product,
         'products':products[0:5],
     }
+    
     return render(request,'product.html',context)
