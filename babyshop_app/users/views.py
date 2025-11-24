@@ -8,12 +8,13 @@ def user_register(request):
         form=RegisterForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request,'Hesabınız oluşturuldu, giriş yapabilirsiniz')
+            messages.success(request,'Your account has been created, you can now log in')
             return redirect('login')
     else:
         form=RegisterForm()
 
     return render(request,'register.html',{'form':form})
+
 def user_login(request):
     if request.method=="POST":
         form=LoginForm(request.POST)
@@ -26,9 +27,9 @@ def user_login(request):
                     login(request,user)
                     return redirect('/')
                 else:
-                    messages.info(request,'Kullanıcı aktif değil')
+                    messages.info(request,'User is not active')
             else:
-                messages.info(request,'Giriş bilgilerinizi kontrol ediniz')
+                messages.info(request,'Please check your login details')
 
     else:
         form=LoginForm()
