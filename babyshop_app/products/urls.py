@@ -1,9 +1,10 @@
-from django.urls import path
-from . import views
+from django.conf import settings
+from django.conf.urls.static import static
 
-urlpatterns=[
-    path('',views.product_list,name='products'),
-    path('categories/<slug:category_slug>',views.product_list,name="products_by_category"),
-    path('<slug:category_slug>/<int:product_id>',views.product_detail,name="product_detail")
-
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('products.urls')),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

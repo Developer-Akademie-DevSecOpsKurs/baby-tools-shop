@@ -1,33 +1,89 @@
-{% extends 'partoftemp/_dashboard.html' %}
+{% extends "products/base.html" %}
+
 {% block content %}
+<main class="product-page">
+    <h1>Baby Tools – Produktliste</h1>
+    <p>Es funktioniert, Ibrahim.</p>
 
-    <div class="col-md-12 mt-4">
-      <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-        <div class="col p-4 d-flex flex-column position-static">
-          <h3 class="mb-0">{{product.name}}</h3>
-          <div class="mb-1 text-muted">{{product.price}} &#8378;</div>
-          <p class="card-text mb-auto">{{product.description}}</p>
-          <div class="btn btn-primary btn-center">Satın Al</div>
-        </div>
-        <div class="col-auto d-none d-lg-block">
-          <img src="{{product.image.url}}"  width="400" height="400" alt="">
+    {% if products %}
+        <section class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}"
+                             class="product-image">
+                    {% endif %}
 
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      {% for product in products %}
-      <div class="card" style="width: 18rem;">
-        <img src="{{product.image.url}}" class="card-img-top" width="300" height="230">
-        <div class="card-body">
-          <h5 class="card-title"><a href="{% url 'product_detail' product.category.slug product.id %}">{{product.name}}</a></h5>
-          <div class="mb-1 text-muted">{{product.price}} &#8378;</div>
-          <p class="card-text">{{product.description | truncatechars:80}}</p>
-          <a href="{% url 'product_detail' product.category.slug product.id %}" class="btn btn-primary">Detayına Git</a>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
+                    <h2 class="product-title">{{ product.name }}</h2>
 
+                    {% if product.description %}
+                        <p class="product-description">
+                            {{ product.description }}
+                        </p>
+                    {% endif %}
 
+                    {% if product.price %}
+                        <p class="product-price">
+                            {{ product.price }} €
+                        </p>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p>Es sind noch keine Produkte vorhanden.</p>
+    {% endif %}
+</main>
+
+<style>
+.product-page {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.product-description {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0;
+}
+
+.product-price {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #f27272;
+}
+</style>
 {% endblock %}
