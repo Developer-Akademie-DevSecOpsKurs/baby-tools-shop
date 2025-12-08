@@ -18,7 +18,7 @@ def product_list(request,category_slug=None):
     }
 
 
-    return render(request,'products.html',context=context)
+    return render(request,'products.html',context)
 def product_detail(request,category_slug,product_id):
     product=Product.objects.get(category__slug=category_slug,id=product_id)
     products=Product.objects.all().order_by('-date')
